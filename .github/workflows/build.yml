@@ -1,0 +1,53 @@
+name: Build & Deploy
+
+on:
+  push:
+    branches: [ main ]
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Generate manifest.json
+        run: |
+          python - <<'PY'
+          import os, json
+          data={"title":"Knowledge Dump","categories":[]}
+          def title_from(fn):
+            base=os.path.splitext(os.path.basename(fn))[0]
+            return ' '.join(w.capitalize() for w in base.replace('-',' ').split())
+          if os.path.isdir('content'):
+            for cat in sorted(os.listdir('content')):
+              p=os.path.join('content', cat)
+              if os.path.isdir(p):
+                items=[]
+                for f in sorted(os.listdir(p)):
+                  if f.endswith('.md'):
+                    items.append({"title": title_from(f), "path": f"content/{cat}/{f}"})
+                data["categories"].append({"title": cat.capitalize(), "items": items})
+          with open('manifest.json','w') as fh:
+            json.dump(data, fh, indent=2)
+          PY
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
