@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Knowledge Dump</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <h1>Knowledge Dump</h1>
+    <input id="search" type="search" placeholder="Search entries...">
+  </header>
+
+  <main class="layout">
+    <aside id="sidebar" class="sidebar"></aside>
+    <article id="content" class="content">
+      <div class="empty">
+        <h2>Welcome</h2>
+        <p>Select a topic from the left to start reading.</p>
+        <p>Add Markdown files under <code>/content</code>. On push, the sidebar updates automatically.</p>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <span>© <span id="year"></span> Knowledge Dump • Simple HTML + JS on GitHub Pages</span>
+  </footer>
+
+  <script src="assets/js/marked.min.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>

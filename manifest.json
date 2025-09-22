@@ -1,0 +1,45 @@
+{
+  "title": "Knowledge Dump",
+  "categories": [
+    {
+      "title": "Business",
+      "items": [
+        {
+          "title": "Scaling from 0 to $1M ARR",
+          "path": "content/business/scaling-0to1m.md"
+        },
+        {
+          "title": "Outbound Infrastructure",
+          "path": "content/business/outbound-infra.md"
+        }
+      ]
+    },
+    {
+      "title": "Routine",
+      "items": [
+        {
+          "title": "Morning Routine",
+          "path": "content/routine/morning.md"
+        }
+      ]
+    },
+    {
+      "title": "Fitness",
+      "items": [
+        {
+          "title": "Strength Program (3 days)",
+          "path": "content/fitness/strength-3day.md"
+        }
+      ]
+    },
+    {
+      "title": "Diet",
+      "items": [
+        {
+          "title": "Cutting Guide",
+          "path": "content/diet/cutting-guide.md"
+        }
+      ]
+    }
+  ]
+}
